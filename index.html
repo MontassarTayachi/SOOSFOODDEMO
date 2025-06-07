@@ -3,419 +3,564 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOOSFOOD Portfolio</title>
+    <title>SOOSFOOD - Plateforme de Livraison</title>
     <style>
-        :root {
-            --primary: #4361ee;
-            --secondary: #3f37c9;
-            --light: #f8f9fa;
-            --dark: #212529;
-            --transition: all 0.3s ease;
-        }
-        
-        body {
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            line-height: 1.6;
-            color: var(--dark);
+        * {
             margin: 0;
             padding: 0;
-            background-color: var(--light);
+            box-sizing: border-box;
         }
-        
-        .container {
-            max-width: 1200px;
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --bg-light: #f8fafc;
+            --bg-dark: #1a202c;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --white: #ffffff;
+            --shadow: 0 10px 25px rgba(0,0,0,0.1);
+            --shadow-light: 0 4px 15px rgba(0,0,0,0.08);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-light: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: var(--gradient);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .report-container {
+            max-width: 900px;
             margin: 0 auto;
-            padding: 2rem;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
         }
-        
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 0;
-            border-bottom: 1px solid #ddd;
-            margin-bottom: 2rem;
-        }
-        
-        .lang-toggle {
-            background: var(--primary);
+
+        .report-header {
+            background: var(--gradient);
             color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .report-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .report-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .report-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lang-toggle {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
             cursor: pointer;
-            transition: var(--transition);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 10;
         }
-        
+
         .lang-toggle:hover {
-            background: var(--secondary);
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
         }
-        
-        section {
+
+        .report-content {
+            padding: 3rem;
+        }
+
+        .section {
             margin-bottom: 3rem;
-            padding: 1.5rem;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
-        
-        h1, h2 {
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
             color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+            position: relative;
         }
-        
-        .hidden {
-            display: none;
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--accent);
         }
-        
-        .project-showcase {
+
+        .subsection {
+            margin-bottom: 2.5rem;
+        }
+
+        .subsection-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .feature-showcase {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-item {
+            background: var(--bg-light);
+            border-radius: 16px;
+            padding: 2rem;
+            border-left: 6px solid var(--primary);
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-left-width: 8px;
+        }
+
+        .feature-image {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-image:hover {
+            transform: scale(1.02);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .tech-badge {
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.2s ease;
+        }
+
+        .tech-badge:hover {
+            transform: translateY(-2px);
+        }
+
+        .highlight-box {
+            background: var(--gradient-light);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .highlight-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 1.5rem;
             margin: 2rem 0;
         }
-        
-        .screenshot {
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: var(--transition);
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+            border: 2px solid rgba(102, 126, 234, 0.1);
         }
-        
-        .screenshot:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
-        }
-        
-        .screenshot img {
-            width: 100%;
-            height: auto;
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
             display: block;
         }
-        
-        .tech-badge {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            margin: 0.2rem;
+
+        .stat-label {
             font-size: 0.9rem;
-        }
-        
-        @media (max-width: 768px) {
-            .container {
-                padding: 1rem;
-            }
-        }
-        
-        .screenshot-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-        
-        .screenshot-container h3 {
-            margin-bottom: 0.5rem;
-        }
-        
-        .screenshot-container p {
+            color: var(--text-light);
             margin-top: 0.5rem;
         }
-        
-        .feature-section {
-            margin-bottom: 3rem;
+
+        .hidden {
+            display: none;
         }
-        
-        .feature-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        
-        .feature-description {
-            margin-bottom: 2rem;
-            text-align: center;
-            max-width: 800px;
-        }
-        
-        .screenshot {
-            width: 100%;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        @media (min-width: 992px) {
-            .feature-content {
-                flex-direction: row;
-                align-items: flex-start;
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0;
             }
-            
-            .feature-description {
-                order: 1;
-                width: 50%;
-                text-align: left;
-                padding-right: 2rem;
-                margin-bottom: 0;
+
+            .report-content {
+                padding: 2rem 1.5rem;
             }
-            
-            .screenshot {
-                order: 2;
-                width: 50%;
+
+            .report-header {
+                padding: 2rem 1.5rem;
+            }
+
+            .report-header h1 {
+                font-size: 2rem;
+            }
+
+            .lang-toggle {
+                position: static;
+                margin-bottom: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>SOOSFOOD</h1>
+    <div class="report-container">
+        <header class="report-header">
             <button class="lang-toggle" onclick="toggleLanguage()">English</button>
+            <h1>SOOSFOOD</h1>
+            <p class="report-subtitle" id="subtitle-fr">Plateforme de Livraison de Nourriture</p>
+            <p class="report-subtitle hidden" id="subtitle-en">Food Delivery Platform</p>
         </header>
         
-        <main>
-            <!-- French Content -->
-            <section id="fr-content">
-                <h2>À Propos du Projet</h2>
-                <p>SOOSFOOD est une plateforme complète de livraison de nourriture développée avec une architecture microservices. Le projet comprend :</p>
-                <ul>
-                    <li>Une application client (React)</li>
-                    <li>Un back-end API (Node.js/Express)</li>
-                    <li>Un dashboard d'administration</li>
-                    <li>Une base de données MongoDB</li>
-                </ul>
-                
-                <!-- Section Interface Principale -->
-                <section class="feature-section">
-                    <h2>Interface Principale</h2>
-                    <div class="feature-content">
-                        <div class="feature-description">
-                            <h3>Plateforme de Commande</h3>
-                            <p>Interface intuitive permettant aux utilisateurs de :</p>
-                            <ul>
-                                <li>Parcourir les menus et plats disponibles</li>
-                                <li>Filtrer par catégories, prix ou restrictions alimentaires</li>
-                                <li>Ajouter des articles au panier en un clic</li>
-                            </ul>
+        <div class="report-content">
+            <!-- Contenu Français -->
+            <div id="fr-content">
+                <section class="section">
+                    <h2 class="section-title">Vue d'Ensemble du Projet</h2>
+                    <p>SOOSFOOD représente une solution complète de livraison de nourriture, conçue avec une architecture microservices moderne pour garantir scalabilité et performance. Cette plateforme intègre les dernières technologies web pour offrir une expérience utilisateur exceptionnelle.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Commandes Simultanées</span>
                         </div>
-                        <div class="screenshot">
-                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/8b00c547-fba3-4daf-ba5c-fbe419c4881b" alt="Écran d'accueil SOOSFOOD">
+                        <div class="stat-item">
+                            <span class="stat-number">4</span>
+                            <span class="stat-label">Modules Principaux</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Technologies Clés</span>
                         </div>
                     </div>
                 </section>
-                
-                <!-- Section Authentification -->
-                <section class="feature-section">
-                    <h2>Système d'Authentification</h2>
-                    <div class="feature-content">
-                        <div class="feature-description">
-                            <h3>Sécurité et Accessibilité</h3>
-                            <p>Page de connexion sécurisée avec :</p>
-                            <ul>
-                                <li>Validation en temps réel des champs</li>
-                                <li>Gestion des sessions utilisateurs</li>
-                                <li>Option "Mot de passe oublié"</li>
-                                <li>Protection contre les attaques par force brute</li>
-                            </ul>
+
+                <section class="section">
+                    <h2 class="section-title">Architecture Technique</h2>
+                    <p>Le projet s'articule autour de quatre composants principaux interconnectés :</p>
+                    <ul>
+                        <li><strong>Application Client React</strong> - Interface utilisateur moderne et responsive</li>
+                        <li><strong>API Backend Node.js/Express</strong> - Serveur robuste avec architecture RESTful</li>
+                        <li><strong>Dashboard Administrateur</strong> - Outil de gestion complet</li>
+                        <li><strong>Base de Données MongoDB</strong> - Stockage NoSQL optimisé</li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Fonctionnalités Clés</h2>
+                    
+                    <div class="feature-showcase">
+                        <div class="feature-item">
+                            <h3 class="subsection-title">Interface de Commande Intuitive</h3>
+                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/8b00c547-fba3-4daf-ba5c-fbe419c4881b" alt="Interface principale SOOSFOOD" class="feature-image">
+                            <p>Plateforme d'achat streamlinée permettant aux utilisateurs de naviguer facilement parmi les options de restauration, avec des fonctionnalités de filtrage avancées et un système de panier intuitif.</p>
                         </div>
-                        <div class="screenshot">
-                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/71489757-6f9f-4aca-a5dd-d3719f4c2b92" alt="Écran de connexion">
+
+                        <div class="feature-item">
+                            <h3 class="subsection-title">Système d'Authentification Sécurisé</h3>
+                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/71489757-6f9f-4aca-a5dd-d3719f4c2b92" alt="Écran de connexion" class="feature-image">
+                            <p>Solution d'authentification robuste avec validation en temps réel, gestion sécurisée des sessions et protection contre les vulnérabilités courantes.</p>
+                        </div>
+
+                        <div class="feature-item">
+                            <h3 class="subsection-title">Dashboard Administrateur Complet</h3>
+                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/cb8db977-4f30-4116-92a2-e691f58ad4ba" alt="Interface Admin" class="feature-image">
+                            <p>Centre de contrôle administratif offrant une gestion complète des menus, commandes, statistiques et utilisateurs avec des outils d'analyse avancés.</p>
+                        </div>
+
+                        <div class="feature-item">
+                            <h3 class="subsection-title">Espace Utilisateur Personnalisé</h3>
+                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/de5d3460-199a-4df7-a939-a72cd26be879" alt="Interface Utilisateur" class="feature-image">
+                            <p>Profil utilisateur complet avec historique des commandes, système de favoris et gestion des préférences personnelles.</p>
                         </div>
                     </div>
                 </section>
-                
-                <!-- Section Tableau de Bord Admin -->
-                <section class="feature-section">
-                    <h2>Tableau de Bord Admin</h2>
-                    <div class="feature-content">
-                        <div class="feature-description">
-                            <h3>Espace Administrateur</h3>
-                            <p>Espace administrateur complet avec gestion des :</p>
-                            <ul>
-                                <li>Menus et plats</li>
-                                <li>Commandes et livraisons</li>
-                                <li>Statistiques et rapports</li>
-                                <li>Utilisateurs et rôles</li>
-                            </ul>
-                        </div>
-                        <div class="screenshot">
-                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/cb8db977-4f30-4116-92a2-e691f58ad4ba" alt="Interface Admin">
-                        </div>
-                    </div>
+
+                <section class="section">
+                    <h2 class="section-title">Innovation Technique</h2>
+                    <ul>
+                        <li><strong>Système temps réel avec WebSockets</strong> - Synchronisation instantanée des commandes</li>
+                        <li><strong>Intégration de paiement Stripe</strong> - Transactions sécurisées et fiables</li>
+                        <li><strong>Géolocalisation avancée</strong> - Suivi précis des livraisons</li>
+                        <li><strong>Notifications push intelligentes</strong> - Communication proactive avec les clients</li>
+                        <li><strong>Analytics dashboard</strong> - Insights business en temps réel</li>
+                    </ul>
                 </section>
-                
-                <!-- Section Espace Utilisateur -->
-                <section class="feature-section">
-                    <h2>Espace Utilisateur</h2>
-                    <div class="feature-content">
-                        <div class="feature-description">
-                            <h3>Profil Utilisateur</h3>
-                            <p>Profil utilisateur avec :</p>
-                            <ul>
-                                <li>Historique des commandes</li>
-                                <li>Favoris et notes</li>
-                                <li>Informations de compte</li>
-                            </ul>
-                        </div>
-                        <div class="screenshot">
-                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/de5d3460-199a-4df7-a939-a72cd26be879" alt="Interface Utilisateur">
-                        </div>
-                    </div>
-                </section>
-                
-                <h2>Fonctionnalités Techniques</h2>
-                <ul>
-                    <li>Système de commande en temps réel avec WebSockets</li>
-                    <li>Paiement sécurisé via Stripe</li>
-                    <li>Géolocalisation des livraisons</li>
-                    <li>Notification push aux clients</li>
-                    <li>Tableau de bord analytique</li>
-                </ul>
-                
-                <h2>Défis Relevés</h2>
-                <p>Optimisation des performances pour gérer 100+ commandes simultanées et synchronisation en temps réel entre clients et restaurants.</p>
-                
-                <h2>Technologies</h2>
-                <div>
-                    <span class="tech-badge">Docker</span>
-                    <span class="tech-badge">React</span>
-                    <span class="tech-badge">Node.js</span>
-                    <span class="tech-badge">MongoDB</span>
-                    <span class="tech-badge">WebSocket</span>
+
+                <div class="highlight-box">
+                    <h3>Défis Techniques Surmontés</h3>
+                    <p>L'optimisation des performances pour gérer plus de 100 commandes simultanées tout en maintenant une synchronisation parfaite entre les clients et les restaurants a nécessité l'implémentation d'algorithmes de load balancing sophistiqués et de techniques de mise en cache avancées.</p>
                 </div>
-            </section>
-            
-            <!-- English Content -->
-            <section id="en-content" class="hidden">
-                <h2>About the Project</h2>
-                <p>SOOSFOOD is a complete food delivery platform developed with a microservices architecture. The project includes:</p>
-                <ul>
-                    <li>A client application (React)</li>
-                    <li>A back-end API (Node.js/Express)</li>
-                    <li>An administration dashboard</li>
-                    <li>A MongoDB database</li>
-                </ul>
-                
-                <!-- Section Main Interface -->
-                <section class="feature-section">
-                    <h2>Main Interface</h2>
-                    <div class="feature-content">
-                        <div class="feature-description">
-                            <h3>Ordering Platform</h3>
-                            <p>Intuitive interface allowing users to:</p>
-                            <ul>
-                                <li>Browse available menus and dishes</li>
-                                <li>Filter by categories, price or dietary restrictions</li>
-                                <li>Add items to cart with one click</li>
-                            </ul>
+
+                <section class="section">
+                    <h2 class="section-title">Stack Technologique</h2>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Docker</span>
+                        <span class="tech-badge">React</span>
+                        <span class="tech-badge">Node.js</span>
+                        <span class="tech-badge">Express</span>
+                        <span class="tech-badge">MongoDB</span>
+                        <span class="tech-badge">WebSocket</span>
+                        <span class="tech-badge">Stripe API</span>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Contenu Anglais -->
+            <div id="en-content" class="hidden">
+                <section class="section">
+                    <h2 class="section-title">Project Overview</h2>
+                    <p>SOOSFOOD represents a comprehensive food delivery solution, designed with a modern microservices architecture to ensure scalability and performance. This platform integrates the latest web technologies to deliver an exceptional user experience.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Simultaneous Orders</span>
                         </div>
-                        <div class="screenshot">
-                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/8b00c547-fba3-4daf-ba5c-fbe419c4881b" alt="SOOSFOOD Home Screen">
+                        <div class="stat-item">
+                            <span class="stat-number">4</span>
+                            <span class="stat-label">Main Modules</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Key Technologies</span>
                         </div>
                     </div>
                 </section>
-                
-                <!-- Section Authentication System -->
-                <section class="feature-section">
-                    <h2>Authentication System</h2>
-                    <div class="feature-content">
-                        <div class="feature-description">
-                            <h3>Security and Accessibility</h3>
-                            <p>Secure login page with:</p>
-                            <ul>
-                                <li>Real-time field validation</li>
-                                <li>User session management</li>
-                                <li>"Forgot Password" option</li>
-                                <li>Protection against brute-force attacks</li>
-                            </ul>
+
+                <section class="section">
+                    <h2 class="section-title">Technical Architecture</h2>
+                    <p>The project is built around four main interconnected components:</p>
+                    <ul>
+                        <li><strong>React Client Application</strong> - Modern and responsive user interface</li>
+                        <li><strong>Node.js/Express Backend API</strong> - Robust server with RESTful architecture</li>
+                        <li><strong>Administrator Dashboard</strong> - Comprehensive management tool</li>
+                        <li><strong>MongoDB Database</strong> - Optimized NoSQL storage</li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Key Features</h2>
+                    
+                    <div class="feature-showcase">
+                        <div class="feature-item">
+                            <h3 class="subsection-title">Intuitive Ordering Interface</h3>
+                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/8b00c547-fba3-4daf-ba5c-fbe419c4881b" alt="SOOSFOOD main interface" class="feature-image">
+                            <p>Streamlined shopping platform allowing users to easily navigate restaurant options, with advanced filtering capabilities and an intuitive cart system.</p>
                         </div>
-                        <div class="screenshot">
-                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/71489757-6f9f-4aca-a5dd-d3719f4c2b92" alt="Login Screen">
+
+                        <div class="feature-item">
+                            <h3 class="subsection-title">Secure Authentication System</h3>
+                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/71489757-6f9f-4aca-a5dd-d3719f4c2b92" alt="Login screen" class="feature-image">
+                            <p>Robust authentication solution with real-time validation, secure session management, and protection against common vulnerabilities.</p>
+                        </div>
+
+                        <div class="feature-item">
+                            <h3 class="subsection-title">Complete Administrator Dashboard</h3>
+                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/cb8db977-4f30-4116-92a2-e691f58ad4ba" alt="Admin interface" class="feature-image">
+                            <p>Administrative control center providing comprehensive management of menus, orders, statistics, and users with advanced analytics tools.</p>
+                        </div>
+
+                        <div class="feature-item">
+                            <h3 class="subsection-title">Personalized User Space</h3>
+                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/de5d3460-199a-4df7-a939-a72cd26be879" alt="User interface" class="feature-image">
+                            <p>Complete user profile with order history, favorites system, and personal preferences management.</p>
                         </div>
                     </div>
                 </section>
-                
-                <!-- Section Admin Dashboard -->
-                <section class="feature-section">
-                    <h2>Admin Dashboard</h2>
-                    <div class="feature-content">
-                        <div class="feature-description">
-                            <h3>Administrator Space</h3>
-                            <p>Complete administrator space with management of:</p>
-                            <ul>
-                                <li>Menus and dishes</li>
-                                <li>Orders and deliveries</li>
-                                <li>Statistics and reports</li>
-                                <li>Users and roles</li>
-                            </ul>
-                        </div>
-                        <div class="screenshot">
-                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/cb8db977-4f30-4116-92a2-e691f58ad4ba" alt="Admin Interface">
-                        </div>
-                    </div>
+
+                <section class="section">
+                    <h2 class="section-title">Technical Innovation</h2>
+                    <ul>
+                        <li><strong>Real-time WebSocket system</strong> - Instant order synchronization</li>
+                        <li><strong>Stripe payment integration</strong> - Secure and reliable transactions</li>
+                        <li><strong>Advanced geolocation</strong> - Precise delivery tracking</li>
+                        <li><strong>Smart push notifications</strong> - Proactive client communication</li>
+                        <li><strong>Analytics dashboard</strong> - Real-time business insights</li>
+                    </ul>
                 </section>
-                
-                <!-- Section User Space -->
-                <section class="feature-section">
-                    <h2>User Space</h2>
-                    <div class="feature-content">
-                        <div class="feature-description">
-                            <h3>User Profile</h3>
-                            <p>User profile with:</p>
-                            <ul>
-                                <li>Order history</li>
-                                <li>Favorites and ratings</li>
-                                <li>Account information</li>
-                            </ul>
-                        </div>
-                        <div class="screenshot">
-                            <img src="https://github.com/MontassarTayachi/SOOSFOOD/assets/132301258/de5d3460-199a-4df7-a939-a72cd26be879" alt="User Interface">
-                        </div>
-                    </div>
-                </section>
-                
-                <h2>Technical Features</h2>
-                <ul>
-                    <li>Real-time ordering system with WebSockets</li>
-                    <li>Secure payment via Stripe</li>
-                    <li>Geolocation of deliveries</li>
-                    <li>Push notifications to clients</li>
-                    <li>Analytics dashboard</li>
-                </ul>
-                
-                <h2>Challenges Overcome</h2>
-                <p>Optimizing performance to handle 100+ simultaneous orders and real-time synchronization between clients and restaurants.</p>
-                
-                <h2>Technologies</h2>
-                <div>
-                    <span class="tech-badge">Docker</span>
-                    <span class="tech-badge">React</span>
-                    <span class="tech-badge">Node.js</span>
-                    <span class="tech-badge">MongoDB</span>
-                    <span class="tech-badge">WebSocket</span>
+
+                <div class="highlight-box">
+                    <h3>Technical Challenges Overcome</h3>
+                    <p>Performance optimization to handle 100+ simultaneous orders while maintaining perfect synchronization between clients and restaurants required implementing sophisticated load balancing algorithms and advanced caching techniques.</p>
                 </div>
-            </section>
-        </main>
+
+                <section class="section">
+                    <h2 class="section-title">Technology Stack</h2>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Docker</span>
+                        <span class="tech-badge">React</span>
+                        <span class="tech-badge">Node.js</span>
+                        <span class="tech-badge">Express</span>
+                        <span class="tech-badge">MongoDB</span>
+                        <span class="tech-badge">WebSocket</span>
+                        <span class="tech-badge">Stripe API</span>
+                    </div>
+                </section>
+            </div>
+        </div>
     </div>
     
     <script>
         function toggleLanguage() {
             const frContent = document.getElementById('fr-content');
             const enContent = document.getElementById('en-content');
+            const frSubtitle = document.getElementById('subtitle-fr');
+            const enSubtitle = document.getElementById('subtitle-en');
             const button = document.querySelector('.lang-toggle');
             
             if (frContent.classList.contains('hidden')) {
+                // Afficher le français
                 frContent.classList.remove('hidden');
                 enContent.classList.add('hidden');
+                frSubtitle.classList.remove('hidden');
+                enSubtitle.classList.add('hidden');
                 button.textContent = 'English';
                 document.documentElement.lang = 'fr';
             } else {
+                // Afficher l'anglais
                 frContent.classList.add('hidden');
                 enContent.classList.remove('hidden');
+                frSubtitle.classList.add('hidden');
+                enSubtitle.classList.remove('hidden');
                 button.textContent = 'Français';
                 document.documentElement.lang = 'en';
             }
         }
+
+        // Animation au scroll
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.feature-item');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Style initial pour l'animation
+        document.querySelectorAll('.feature-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
     </script>
 </body>
 </html>
